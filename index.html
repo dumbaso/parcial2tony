@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de Computadoras | Antonio Morales</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --card: #0b1220;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .95rem;
+      transition: .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 80px 0 60px;
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, .15), transparent 26%),
+        radial-gradient(circle at top left, rgba(34, 197, 94, .10), transparent 24%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, .08);
+      font-size: .9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 65ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform .2s ease, opacity .2s ease, background .2s ease;
+      box-shadow: var(--shadow);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      color: #00111a;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(30,41,59,.9), rgba(11,18,32,.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 { margin-top: 0; }
+
+    .mini-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-item {
+      padding: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin: 0 0 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin: 0 0 30px;
+      max-width: 75ch;
+    }
+
+    .grid-4,
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(15,23,42,.95), rgba(2,6,23,.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      height: 100%;
+    }
+
+    .card h3,
+    .card h4 {
+      margin-top: 0;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, .12);
+      border: 1px solid rgba(56, 189, 248, .25);
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      counter-reset: paso;
+    }
+
+    .step {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      position: relative;
+      padding-left: 62px;
+    }
+
+    .step::before {
+      counter-increment: paso;
+      content: counter(paso);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      color: #00111a;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      background: linear-gradient(180deg, rgba(30,41,59,.9), rgba(15,23,42,.9));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .placeholder {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      color: #cbd5e1;
+      background:
+        linear-gradient(135deg, rgba(56,189,248,.15), rgba(34,197,94,.08)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 10px, rgba(255,255,255,.04) 10px, rgba(255,255,255,.04) 20px);
+    }
+
+    .gallery-item .caption {
+      padding: 14px 16px 16px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .contact-box {
+      background: linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    .domain-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, .08);
+      border: 1px solid rgba(56, 189, 248, .2);
+    }
+
+    .domain-url {
+      font-weight: 700;
+      color: #bae6fd;
+      word-break: break-word;
+    }
+
+    footer {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      background: rgba(2,6,23,.7);
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .hero-grid,
+      .split,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 54px; }
+      h1 { font-size: 2.35rem; }
+      .section-title { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">Arquitectura <span>de Computadoras</span></a>
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#temas">Temas</a>
+        <a href="#mantenimiento">Mantenimiento</a>
+        <a href="#evidencias">Evidencias</a>
+        <a href="#dominio">Dominio</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Proyecto académico · Segundo parcial</div>
+          <h1>Página web de <span class="highlight">Arquitectura de Computadoras</span></h1>
+          <p>
+            Sitio desarrollado para presentar los temas vistos durante el cuatrimestre,
+            integrar el boceto del primer parcial y mostrar el apartado de mantenimiento
+            preventivo de hardware y software con evidencias del taller de informática.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#temas">Ver contenidos</a>
+            <a class="btn btn-secondary" href="#mantenimiento">Ir a mantenimiento</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Resumen del proyecto</h3>
+          <div class="mini-list">
+            <div class="mini-item"><strong>Alumno:</strong> Antonio Morales</div>
+            <div class="mini-item"><strong>Materia:</strong> Arquitectura de Computadoras</div>
+            <div class="mini-item"><strong>Objetivo:</strong> Mostrar contenidos y servicios técnicos</div>
+            <div class="mini-item"><strong>Derechos:</strong> © 2026 Antonio Morales</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="temas">
+      <div class="container">
+        <h2 class="section-title">Temas integrados en la página</h2>
+        <p class="section-subtitle">
+          La página reúne apartados informativos claros y organizados sobre los contenidos vistos en clase.
+          Cada sección presenta conceptos, funciones y ejemplos para facilitar el aprendizaje del usuario.
+        </p>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="icon">🖥️</div>
+            <h3>Componentes principales</h3>
+            <p>
+              Explica los elementos básicos de una computadora, como tarjeta madre, fuente de poder,
+              gabinete, tarjetas de expansión y periféricos de entrada y salida.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⚙️</div>
+            <h3>Procesadores</h3>
+            <p>
+              Describe qué es la CPU, cómo interpreta instrucciones, su importancia en el rendimiento
+              y conceptos como núcleos, frecuencia y memoria caché.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">💾</div>
+            <h3>Memoria principal y secundaria</h3>
+            <p>
+              Presenta las diferencias entre RAM, ROM y memorias de almacenamiento secundario,
+              destacando su función dentro del sistema computacional.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">📦</div>
+            <h3>Almacenamiento</h3>
+            <p>
+              Incluye información sobre discos duros, SSD, unidades externas y medios de almacenamiento,
+              comparando velocidad, capacidad y usos comunes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sesiones">
+      <div class="container">
+        <h2 class="section-title">Sesiones desarrolladas en el cuatrimestre</h2>
+        <p class="section-subtitle">
+          Este espacio sirve para integrar progresivamente los contenidos, prácticas y actividades realizadas.
+          Puedes editar cada tarjeta con los temas exactos que tu maestra haya revisado durante el curso.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Sesión 1</h3>
+            <p>Introducción a la arquitectura de computadoras y clasificación de los sistemas de cómputo.</p>
+          </article>
+          <article class="card">
+            <h3>Sesión 2</h3>
+            <p>Identificación de componentes internos y externos de una computadora y sus funciones.</p>
+          </article>
+          <article class="card">
+            <h3>Sesión 3</h3>
+            <p>Estudio del procesador, buses, ciclos de instrucción y su relación con el rendimiento.</p>
+          </article>
+          <article class="card">
+            <h3>Sesión 4</h3>
+            <p>Análisis de memorias RAM, ROM y almacenamiento secundario en distintos equipos.</p>
+          </article>
+          <article class="card">
+            <h3>Sesión 5</h3>
+            <p>Revisión de dispositivos periféricos y su comunicación con el sistema computacional.</p>
+          </article>
+          <article class="card">
+            <h3>Sesión 6</h3>
+            <p>Prácticas de mantenimiento preventivo enfocadas en hardware y software.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mantenimiento">
+      <div class="container">
+        <h2 class="section-title">Mantenimiento preventivo</h2>
+        <p class="section-subtitle">
+          Apartado orientado a la oferta de servicio técnico, dividido en mantenimiento a hardware y software,
+          acompañado por procedimientos y evidencias realizadas en las computadoras del taller de informática.
+        </p>
+
+        <div class="split">
+          <article class="card">
+            <div class="icon">🔧</div>
+            <h3>Servicio a hardware</h3>
+            <ul>
+              <li>Limpieza interna y externa del equipo.</li>
+              <li>Revisión de ventiladores, fuente de poder y cableado.</li>
+              <li>Cambio de pasta térmica en procesador.</li>
+              <li>Inspección de memoria RAM y unidades de almacenamiento.</li>
+              <li>Diagnóstico preventivo de componentes.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon">💻</div>
+            <h3>Servicio a software</h3>
+            <ul>
+              <li>Eliminación de archivos temporales y software no utilizado.</li>
+              <li>Escaneo y eliminación de virus o malware.</li>
+              <li>Actualización del sistema operativo y controladores.</li>
+              <li>Optimización de inicio y rendimiento general.</li>
+              <li>Instalación de programas esenciales para el usuario.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="procedimientos">
+      <div class="container">
+        <h2 class="section-title">Procedimientos realizados</h2>
+        <p class="section-subtitle">
+          Aquí se muestran ejemplos de la secuencia de trabajo aplicada durante el mantenimiento preventivo.
+          Puedes adaptar o ampliar estos pasos según las prácticas que realmente realizaron en el taller.
+        </p>
+
+        <div class="split">
+          <div class="card">
+            <h3>Procedimiento de hardware</h3>
+            <div class="steps">
+              <div class="step">Apagar el equipo, desconectarlo de la corriente y preparar el área de trabajo.</div>
+              <div class="step">Abrir el gabinete con cuidado e identificar componentes principales.</div>
+              <div class="step">Retirar polvo con brocha suave, aire y limpieza controlada.</div>
+              <div class="step">Verificar conexiones, ventilación y estado físico de piezas.</div>
+              <div class="step">Cerrar el equipo, reconectar y probar su funcionamiento.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Procedimiento de software</h3>
+            <div class="steps">
+              <div class="step">Encender el equipo y revisar el estado general del sistema operativo.</div>
+              <div class="step">Eliminar archivos innecesarios y liberar espacio en disco.</div>
+              <div class="step">Ejecutar antivirus o herramienta de seguridad para detectar amenazas.</div>
+              <div class="step">Actualizar sistema, controladores y programas indispensables.</div>
+              <div class="step">Comprobar el rendimiento final y registrar mejoras obtenidas.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidencias">
+      <div class="container">
+        <h2 class="section-title">Evidencias del taller</h2>
+        <p class="section-subtitle">
+          En estos espacios puedes colocar las fotografías reales de los trabajos realizados.
+          Solo reemplaza cada recuadro por tus imágenes del mantenimiento en las PC del taller.
+        </p>
+
+        <div class="gallery">
+          <div class="gallery-item">
+            <div class="placeholder">Imagen 1<br>Antes del mantenimiento</div>
+            <div class="caption">Fotografía del equipo antes de iniciar la limpieza o revisión.</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder">Imagen 2<br>Limpieza interna</div>
+            <div class="caption">Proceso de limpieza de componentes internos del equipo.</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder">Imagen 3<br>Revisión de hardware</div>
+            <div class="caption">Inspección de memoria RAM, ventilación y conexiones.</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder">Imagen 4<br>Optimización de software</div>
+            <div class="caption">Aplicación de mantenimiento lógico en el sistema operativo.</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder">Imagen 5<br>Actualizaciones</div>
+            <div class="caption">Instalación de actualizaciones y revisión de seguridad.</div>
+          </div>
+          <div class="gallery-item">
+            <div class="placeholder">Imagen 6<br>Resultado final</div>
+            <div class="caption">Equipo funcionando correctamente después del mantenimiento.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dominio">
+      <div class="container">
+        <h2 class="section-title">Dominio y alojamiento</h2>
+        <p class="section-subtitle">
+          Para este proyecto se propone un dominio gratuito y funcional, ideal para publicar una página estática
+          académica y actualizarla fácilmente.
+        </p>
+
+        <div class="card">
+          <div class="domain-box">
+            <div>
+              <strong>Plataforma seleccionada:</strong> GitHub Pages<br>
+              <strong>Tipo de dominio:</strong> Gratuito (.github.io)
+            </div>
+            <div class="domain-url">https://arquitecturacomputadoras.github.io</div>
+          </div>
+          <p style="margin-top:18px;">
+            Este servicio permite alojar la página de manera gratuita, mantener un diseño limpio,
+            compartir el enlace con facilidad y realizar cambios futuros sin complicaciones.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <h2 class="section-title">Comunicación con el usuario</h2>
+        <p class="section-subtitle">
+          La interfaz incorpora medios de contacto para cumplir con el requisito de interacción con el usuario.
+        </p>
+
+        <div class="split">
+          <div class="contact-box">
+            <h3>Información de contacto</h3>
+            <p><strong>Correo:</strong> zanitamorales@gmail.com</p>
+            <p><strong>Messenger:</strong> Disponible en la versión publicada</p>
+            <p><strong>Chat:</strong> Bot de atención simulada o formulario</p>
+            <p>
+              Este apartado permite que los visitantes soliciten información sobre los temas de la página
+              o sobre el servicio de mantenimiento preventivo.
+            </p>
+          </div>
+
+          <div class="contact-box">
+            <h3>Formulario de contacto</h3>
+            <form>
+              <input type="text" placeholder="Nombre completo" />
+              <input type="email" placeholder="Correo electrónico" />
+              <textarea placeholder="Escribe tu mensaje aquí..."></textarea>
+              <button type="button" class="btn btn-primary">Enviar mensaje</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Antonio Morales. Todos los derechos reservados. · Proyecto académico de Arquitectura de Computadoras.
+    </div>
+  </footer>
+</body>
+</html>
